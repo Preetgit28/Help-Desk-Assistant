@@ -1,17 +1,16 @@
-# Python cache
-__pycache__/
-*.py[cod]
-
-# Virtual environment
-.venv/
+# Python
 venv/
+__pycache__/
+*.pyc
 
-# Environment variables
+# Environment secrets
 .env
+.env.*
+!.env.example
 
-# SQLite database
+# Next.js
+frontend/node_modules/
+frontend/.next/
+
+# Local database files
 *.db
-
-# Testing and coverage
-.pytest_cache/
-.coverage

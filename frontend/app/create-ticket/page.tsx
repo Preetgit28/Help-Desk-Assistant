@@ -2,13 +2,17 @@
 "use client";
 
 import type { FormEvent } from "react";
+import { useState } from "react";
 import { useRouter } from "next/navigation";
 
 export default function CreateTicket() {
-    const router = useRouter();
+  const router = useRouter();
+
+  const [loading, setLoading] = useState(false);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+
     const form = event.currentTarget;
     const formData = new FormData(form);
 
@@ -20,11 +24,23 @@ export default function CreateTicket() {
       return;
     }
 
+    // Get login token
+    const token = sessionStorage.getItem("access_token");
+
+    if (!token) {
+      alert("Please login first.");
+      router.push("/login");
+      return;
+    }
+
+    setLoading(true);
+
     try {
       const response = await fetch("http://localhost:8000/tickets", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
         },
         body: JSON.stringify({
           title: title,
@@ -32,11 +48,21 @@ export default function CreateTicket() {
         }),
       });
 
-      if (!response.ok) {
-        throw new Error("Failed to create ticket");
-      }
-
       const data = await response.json();
+
+      if (!response.ok) {
+        if (response.status === 401) {
+          sessionStorage.clear();
+          router.push("/login");
+          return;
+        }
+
+        throw new Error(
+          typeof data.detail === "string"
+            ? data.detail
+            : JSON.stringify(data.detail || "Failed to create ticket")
+        );
+      }
 
       console.log("Created Ticket:", data);
 
@@ -45,19 +71,29 @@ export default function CreateTicket() {
       router.push("/");
 
     } catch (error) {
-      console.error("Error:", error);
-      alert("Something went wrong while creating the ticket.");
+      console.error("Ticket creation error:", error);
+
+      alert(
+        error instanceof Error
+          ? error.message
+          : "Something went wrong while creating the ticket."
+      );
+
+    } finally {
+      setLoading(false);
     }
   }
 
   return (
     <main>
       <h1>Create New Ticket</h1>
+
       <p>Submit a new support request.</p>
 
       <form onSubmit={handleSubmit}>
 
         <label>Ticket Title</label>
+
         <input
           type="text"
           name="title"
@@ -67,6 +103,7 @@ export default function CreateTicket() {
         />
 
         <label>Description</label>
+
         <textarea
           name="description"
           placeholder="Describe your issue..."
@@ -74,8 +111,8 @@ export default function CreateTicket() {
           required
         />
 
-        <button type="submit">
-          Create Ticket
+        <button type="submit" disabled={loading}>
+          {loading ? "Creating Ticket..." : "Create Ticket"}
         </button>
 
       </form>
