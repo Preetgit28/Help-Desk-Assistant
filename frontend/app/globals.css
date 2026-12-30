@@ -1,101 +1,298 @@
 
-*{margin: 0;
+/* =================================
+   1. GLOBAL RESET
+================================= */
+
+* {
+  margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
-body{
-  font-family: 'Inter', sans-serif;
-  background-color: #f4f6f9;
-  color:#222
+:root {
+  --primary: #2563eb;
+  --primary-dark: #1d4ed8;
+  --primary-light: #eff6ff;
+
+  --background: #f8fafc;
+  --surface: #ffffff;
+
+  --text-primary: #172033;
+  --text-secondary: #64748b;
+
+  --border: #e2e8f0;
+  --success: #16a34a;
+  --danger: #dc2626;
+
+  --radius: 12px;
 }
 
-main{
-  max-width: 1000px;
-  margin: 40px auto;
-  padding: 20px;
+html {
+  scroll-behavior: smooth;
 }
 
-h1{
+body {
+  font-family: Inter, Arial, sans-serif;
+  background: var(--background);
+  color: var(--text-primary);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* =================================
+   2. HEADINGS AND TEXT
+================================= */
+
+h1,
+h2,
+h3,
+h4 {
+  color: var(--text-primary);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+h1 {
   font-size: 32px;
   margin-bottom: 20px;
+  letter-spacing: -0.8px;
 }
 
-button{
-  background-color: #2563eb;
+h2 {
+  font-size: 24px;
+  margin-bottom: 16px;
+}
+
+h3 {
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+
+p {
+  color: var(--text-secondary);
+}
+
+a {
+  color: var(--primary);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+a:hover {
+  color: var(--primary-dark);
+}
+
+/* =================================
+   3. MAIN LAYOUT
+================================= */
+
+main {
+  max-width: 1100px;
+  margin: 40px auto;
+  padding: 28px;
+}
+
+/* =================================
+   4. BUTTONS
+================================= */
+
+button {
+  background: var(--primary);
   color: white;
   border: none;
-  padding: 12px 18px;
-  border-radius: 5px;
+  padding: 11px 18px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
   cursor: pointer;
-  margin: 20px 0;
+  transition: all 0.2s ease;
 }
 
-button:hover{
-  background-color: #1d4ed8;
+button:hover {
+  background: var(--primary-dark);
+  transform: translateY(-1px);
 }
 
-.ticket{
-  background-color: white;
-  padding: 20px;
-  margin-top: 15px;
-  border-radius: 10px;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-  border: 1px solid #e5e7eb;
+button:active {
+  transform: translateY(0);
 }
 
-.ticket h3{
+button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* =================================
+   5. TICKET CARDS
+================================= */
+
+.ticket {
+  background: var(--surface);
+  padding: 22px;
+  margin-top: 16px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+  transition: all 0.2s ease;
+}
+
+.ticket:hover {
+  border-color: #bfdbfe;
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.07);
+  transform: translateY(-2px);
+}
+
+.ticket h3 {
   margin-bottom: 8px;
 }
 
-.ticket p{
-  margin-top: 5px;
-  color: #666;
+.ticket p {
+  margin-top: 6px;
+  font-size: 14px;
 }
 
-/* Mobile responsive design */
-
-@media (max-width: 768px) {
-  main {
-    margin: 20px auto;
-    padding: 15px;
-  }
-
-  h1 {
-    font-size: 26px;
-  }
-
-  .ticket {
-    padding: 15px;
-  }
-
-  button {
-    width: 100%;
-  }
-}
-
-
-/* Form elements */
+/* =================================
+   6. FORM ELEMENTS
+================================= */
 
 input,
 textarea,
 select {
   width: 100%;
-  padding: 12px;
-  margin: 10px 0;
-  border: 1px solid #d1d5db;
-  border-radius: 6px;
-  font-size: 16px;
+  padding: 12px 14px;
+  margin: 8px 0 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: white;
+  color: var(--text-primary);
+  font-size: 14px;
   font-family: inherit;
+  transition: all 0.2s ease;
 }
 
-textarea {
-  resize: vertical;
+input::placeholder,
+textarea::placeholder {
+  color: #94a3b8;
 }
 
 input:focus,
 textarea:focus,
 select:focus {
   outline: none;
-  border-color: #2563eb;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+textarea {
+  resize: vertical;
+  min-height: 110px;
+}
+
+/* =================================
+   7. TABLES
+================================= */
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+th,
+td {
+  padding: 14px 16px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+
+th {
+  background: #f1f5f9;
+  color: #334155;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+td {
+  font-size: 14px;
+  color: #475569;
+}
+
+tr:last-child td {
+  border-bottom: none;
+}
+
+/* =================================
+   8. SELECTION AND SCROLLBAR
+================================= */
+
+::selection {
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* =================================
+   9. MOBILE RESPONSIVENESS
+================================= */
+
+@media (max-width: 768px) {
+  main {
+    margin: 16px auto;
+    padding: 16px;
+  }
+
+  h1 {
+    font-size: 26px;
+  }
+
+  h2 {
+    font-size: 21px;
+  }
+
+  .ticket {
+    padding: 16px;
+  }
+
+  button {
+    max-width: 100%;
+  }
+
+  th,
+  td {
+    padding: 10px;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  main {
+    padding: 12px;
+  }
+
+  h1 {
+    font-size: 23px;
+  }
+
+  .ticket {
+    padding: 14px;
+  }
 }
