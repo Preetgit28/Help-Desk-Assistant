@@ -1,0 +1,74 @@
+name: Help Desk Assistant Tests
+
+on:
+  push:
+    branches:
+      - main
+      - master
+      - feature/Help-Desk-Assistant
+
+  pull_request:
+    branches:
+      - main
+      - master
+
+jobs:
+  backend-tests:
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: dev
+          POSTGRES_PASSWORD: testpassword
+          POSTGRES_DB: help_desk_assistant
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U dev"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Create test database
+        run: |
+          PGPASSWORD=testpassword psql -h localhost -U dev -d help_desk_assistant -c "CREATE DATABASE help_desk_test;"
+
+      - name: Run backend tests
+        env:
+          DATABASE_URL: postgresql+psycopg://dev:testpassword@localhost:5432/help_desk_assistant
+          JWT_SECRET_KEY: test-secret-key-for-ci-only
+        run: pytest -v
+
+  frontend-build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install frontend dependencies
+        working-directory: frontend
+        run: npm ci
+
+      - name: Build frontend
+        working-directory: frontend
+        env:
+          NEXT_PUBLIC_API_URL: http://localhost:8000
+        run: npm run build

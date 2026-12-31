@@ -4,6 +4,9 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 
+const API_URL =
+  process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
+
 type Ticket = {
   id: number;
   title: string;
@@ -51,8 +54,8 @@ export default function AssignTicketsPage() {
         };
 
         const [ticketResponse, agentResponse] = await Promise.all([
-          fetch("http://localhost:8000/tickets", { headers }),
-          fetch("http://localhost:8000/admin/agents", { headers }),
+          fetch(`${API_URL}/tickets`, { headers }),
+          fetch(`${API_URL}/admin/agents`, { headers }),
         ]);
 
         if (ticketResponse.status === 401) {
@@ -105,7 +108,7 @@ export default function AssignTicketsPage() {
       const token = sessionStorage.getItem("access_token");
 
       const response = await fetch(
-        `http://localhost:8000/tickets/${ticketId}/assign?agent_id=${agentId}`,
+        `${API_URL}/tickets/${ticketId}/assign?agent_id=${agentId}`,
         {
           method: "PATCH",
           headers: {

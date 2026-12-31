@@ -4,6 +4,9 @@
 import { useParams } from "next/navigation";
 import { useState, useEffect, Suspense } from "react";
 
+const API_URL =
+  process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
+
 type Ticket = {
   id: number;
   title: string;
@@ -35,7 +38,7 @@ function TicketDetailsContent() {
         const token = sessionStorage.getItem("access_token");
 
         const response = await fetch(
-          `http://localhost:8000/tickets/${id}`,
+          `${API_URL}/tickets/${id}`,
           {
             headers: {
               Authorization: `Bearer ${token}`,
@@ -64,7 +67,7 @@ function TicketDetailsContent() {
       const token = sessionStorage.getItem("access_token");
 
       const response = await fetch(
-        `http://localhost:8000/tickets/${id}/comments`,
+        `${API_URL}/tickets/${id}/comments`,
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -95,7 +98,7 @@ function TicketDetailsContent() {
       const token = sessionStorage.getItem("access_token");
 
       const response = await fetch(
-        `http://localhost:8000/tickets/${id}`,
+        `${API_URL}/tickets/${id}`,
         {
           method: "PATCH",
           headers: {
@@ -134,7 +137,7 @@ function TicketDetailsContent() {
       const token = sessionStorage.getItem("access_token");
 
       const response = await fetch(
-        `http://localhost:8000/tickets/${id}/comments`,
+        `${API_URL}/tickets/${id}/comments`,
         {
           method: "POST",
           headers: {

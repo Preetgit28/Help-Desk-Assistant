@@ -4,6 +4,9 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 
+const API_URL =
+  process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
+
 type Ticket = {
   id: number;
   title: string;
@@ -42,7 +45,7 @@ export default function Home() {
         }
 
         const response = await fetch(
-          "http://localhost:8000/tickets",
+          `${API_URL}/tickets`,
           {
             headers: {
               Authorization: `Bearer ${token}`,
@@ -79,7 +82,7 @@ export default function Home() {
     try {
       const token = sessionStorage.getItem("access_token");
 
-      await fetch("http://localhost:8000/logout", {
+      await fetch(`${API_URL}/logout`, {
         method: "POST",
         headers: {
           Authorization: `Bearer ${token}`,
