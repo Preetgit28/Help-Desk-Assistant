@@ -4,6 +4,9 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 
+const API_URL =
+  process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
+
 type User = {
   id: number;
   name: string;
@@ -35,7 +38,7 @@ export default function AdminPage() {
     }
 
     try {
-      const response = await fetch("http://localhost:8000/admin/users", {
+      const response = await fetch(`${API_URL}/admin/users`, {
         headers: {
           Authorization: `Bearer ${token}`,
         },
@@ -91,7 +94,7 @@ export default function AdminPage() {
 
     try {
       const response = await fetch(
-        `http://localhost:8000/admin/users/${user.id}/${action}`,
+        `${API_URL}/admin/users/${user.id}/${action}`,
         {
           method: "PATCH",
           headers: {

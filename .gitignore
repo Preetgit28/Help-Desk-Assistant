@@ -14,3 +14,7 @@ frontend/.next/
 
 # Local database files
 *.db
+
+# Playwright generated files
+frontend/test-results/
+frontend/playwright-report/
